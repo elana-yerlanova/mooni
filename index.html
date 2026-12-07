@@ -29,7 +29,9 @@
    COLOUR palette Blueberry: Blueberry Jam #3B4888, Powder #CCD6F1, Milk #F8F5ED; night = deep blueberry sky
    TYPE   Playfair Display for titles, Gilroy for UI, KFGQPC Uthmanic Hafs for Arabic
    LAYOUT one centred app column (max 520px) over a full-bleed sky; floating pill nav at the bottom */
-:root{color-scheme:light dark;--bb:#3B4888;--pw:#CCD6F1;--mk:#F8F5ED;--ink:light-dark(#2B3570,#F3F1EA);--soft:light-dark(#5E6898,#B9C2E6);--glass:light-dark(rgba(248,245,237,.62),rgba(24,31,68,.55));--glass2:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));--edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));--done:light-dark(rgba(204,214,241,.78),rgba(59,72,136,.55));--bg:light-dark(#E4E9F6,#161C40)}
+:root{color-scheme:light dark;--bb:#3B4888;--pw:#CCD6F1;--mk:#F8F5ED;--ink:#2B3570;--soft:#5E6898;--glass:rgba(248,245,237,.62);--glass2:rgba(255,255,255,.55);--edge:rgba(255,255,255,.75);--done:rgba(204,214,241,.78);--bg:#E4E9F6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#F3F1EA;--soft:#B9C2E6;--glass:rgba(24,31,68,.55);--glass2:rgba(255,255,255,.08);--edge:rgba(255,255,255,.14);--done:rgba(59,72,136,.55);--bg:#161C40}}
+:root[data-theme=dark]{--ink:#F3F1EA;--soft:#B9C2E6;--glass:rgba(24,31,68,.55);--glass2:rgba(255,255,255,.08);--edge:rgba(255,255,255,.14);--done:rgba(59,72,136,.55);--bg:#161C40}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
