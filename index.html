@@ -6,7 +6,8 @@
 <title>mooni</title>
 <meta name="claude:search" content="mooni — приложение с азкарами и 99 именами Аллаха: открывается экраном с названием и аятом о поминании Аллаха, затем главный экран выбора раздела; утренние и вечерние поминания, азкары после намаза и электронный тасбих. У каждого зикра арабский текст, смысловой пересказ на русском, источник и счётчик повторений, который отмечается касанием. Матовые стеклянные карточки на мягком голубом небе, плавающее нижнее меню, палитра голубики, молока и пудрово-голубого.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#CCD6F1">
+<meta name="theme-color" content="#CCD6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121838" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -55,6 +56,8 @@ body[data-sky=tasbih] .sky{background:linear-gradient(180deg,#9AA9DD 0%,#CCD6F1 
 .sky .g2{width:50vmax;height:50vmax;right:-22vmax;top:30vh;background:#CCD6F1}
 .sky .g3{width:40vmax;height:40vmax;left:10vw;bottom:-20vmax;background:#3B4888;opacity:.25}
 .sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .orb.sun{opacity:.28}:root:not([data-theme=light]) .orb.moon{opacity:.55}:root:not([data-theme=light]) .sky .g1{opacity:.1}:root:not([data-theme=light]) .sky .g2{opacity:.25}:root:not([data-theme=light]) .sky svg{opacity:.35}}
+:root[data-theme=dark] .orb.sun{opacity:.28}:root[data-theme=dark] .orb.moon{opacity:.55}:root[data-theme=dark] .sky .g1{opacity:.1}:root[data-theme=dark] .sky .g2{opacity:.25}:root[data-theme=dark] .sky svg{opacity:.35}
 </style>
 <div class="sky" aria-hidden="true">
   <i class="g1"></i><i class="g2"></i><i class="g3"></i>
@@ -68,12 +71,12 @@ body.in .app,body.in .nav{display:none}
 .brand{display:grid;justify-items:center;gap:10px;margin-top:4vh}
 .moon{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#F8F5ED 0%,#F8F5ED 44%,rgba(248,245,237,.5) 56%,rgba(248,245,237,0) 72%);position:relative}
 .moon::after{content:"";position:absolute;left:38px;top:16px;width:34px;height:34px;border-radius:50%;background:#AEBCE6}
-.brand h1{margin:0;font:600 clamp(56px,16vw,76px)/1 Gilroy,Manrope,sans-serif;letter-spacing:-.03em;color:#2B3570}
-.brand p{margin:0;font-size:15px;color:#5E6898}
-.ayah{width:100%;max-width:480px;padding:28px 22px 22px;color:#2B3570}
+.brand h1{margin:0;font:600 clamp(56px,16vw,76px)/1 Gilroy,Manrope,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.brand p{margin:0;font-size:15px;color:var(--soft)}
+.ayah{width:100%;max-width:480px;padding:28px 22px 22px;color:var(--ink)}
 .ayah .ar{text-align:center;font-size:clamp(26px,7vw,32px);line-height:2;margin:0 0 16px;white-space:normal}
 .ayah .tr{margin:0 0 14px;font-size:17px;line-height:1.5}
-.ayah a{color:#3B4888;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.ayah a{color:var(--ink);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .next{display:flex;align-items:center;height:60px;padding:0 6px 0 30px;border-radius:30px;background:var(--bb);color:var(--mk);font-size:17px;font-weight:600;box-shadow:0 14px 30px rgba(59,72,136,.3);transition:transform .12s}
 .next:active{transform:scale(.96)}
 .next i{width:48px;height:48px;margin-left:16px;border-radius:50%;background:var(--mk);color:var(--bb);display:grid;place-items:center}
@@ -102,7 +105,7 @@ body:not([data-sky=home]) .back{display:grid}
 .topbar>.l{display:flex;align-items:center;gap:10px}
 .tr-r{display:flex;gap:6px;align-items:center}
 .lang{font-weight:600;min-width:44px;justify-content:center;cursor:pointer}
-.ilang{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;color:#2B3570}
+.ilang{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;color:var(--ink)}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;background:var(--glass2);border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:13px;font-weight:500;white-space:nowrap}
 body[data-sky=evening] .topbar{color:#F8F5ED}
 .glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(26px) saturate(1.2);-webkit-backdrop-filter:blur(26px) saturate(1.2);border-radius:30px;box-shadow:0 10px 30px rgba(43,53,112,.08)}
