@@ -1,0 +1,17 @@
+{
+  "name": "mooni — азкары",
+  "short_name": "mooni",
+  "description": "Утренние и вечерние азкары, дуа из Корана, 99 имён Аллаха и тасбих",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E4E9F6",
+  "theme_color": "#CCD6F1",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
