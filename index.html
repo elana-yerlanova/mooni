@@ -339,6 +339,7 @@ body.notl .tl{display:none}
 </style>
 <style>
 .daily{padding:18px 20px 18px;margin-bottom:12px;border-radius:28px;position:relative;overflow:hidden}
+.daily .dl{font-size:13px;color:var(--soft);margin-bottom:8px}
 .daily .sw{display:flex;gap:6px;margin-bottom:12px}
 .daily .sw button{min-height:34px;padding:0 12px;border-radius:17px;font-size:13px;font-weight:500;background:var(--glass2);border:1px solid var(--edge);color:var(--soft)}
 .daily .sw button[aria-pressed=true]{background:var(--bb);color:var(--mk);border-color:var(--bb)}
@@ -468,7 +469,7 @@ const LANG=()=>cfg.lang==='en'?'en':'ru';
 const I18N={ru:{tag:'азкары на каждый день',ayah:'Они уверовали, и их сердца утешаются поминанием Аллаха. Разве не поминанием Аллаха утешаются сердца?',ayahsrc:'Ар-Раад (Гром), 28-й аят',next:'Далее',tl:'Транскрипция',mean:'Смысл',allz:'Все зикры',laps:'Кругов',today:'Сегодня',reset:'Сбросить',notl:'Не выучены',search:'Поиск имени',
 nmintro:'Пророк ﷺ сказал: «Поистине, у Аллаха девяносто девять имён… кто запомнит их, войдёт в Рай» <b>(аль-Бухари, Муслим)</b>. Нажмите на имя, чтобы отметить его выученным.',
 cr_h:'Создано с любовью',cr_p:'<b>mooni</b> — проект <b>Эланы Ерлановой</b>. Он создан ради довольства Аллаха и для блага всех мусульман, чтобы поминание Его всегда было рядом: в телефоне, в кармане и в сердце.',cr_d:'Господь наш, прими от нас',
-nameDay:'Имя дня',eveRem:'На вечер',nameOf:n=>'Имя '+n+' из 99',remTitle:'Напоминания',rem_mz:'Утренние азкары',rem_name:'Имя Аллаха дня',rem_ez:'Вечерние азкары',rem_eve:'Напоминание на вечер',rem_trk:'Трекер намазов',rem_mz_s:'Напомнить прочитать утренние азкары',rem_name_s:'Одно имя с описанием каждое утро',rem_ez_s:'Напомнить прочитать вечерние азкары',rem_eve_s:'Хадис или аят на вечер',rem_trk_s:'Отметить намазы за день',
+nameDay:'Имя Аллаха на сегодня',eveRem:'Напоминание на вечер',nameOf:n=>'Имя '+n+' из 99',remTitle:'Напоминания',rem_mz:'Утренние азкары',rem_name:'Имя Аллаха дня',rem_ez:'Вечерние азкары',rem_eve:'Напоминание на вечер',rem_trk:'Трекер намазов',rem_mz_s:'Напомнить прочитать утренние азкары',rem_name_s:'Одно имя с описанием каждое утро',rem_ez_s:'Напомнить прочитать вечерние азкары',rem_eve_s:'Хадис или аят на вечер',rem_trk_s:'Отметить намазы за день',
 rnote:'<b>Как будут приходить напоминания.</b> Время и выбор сохраняются уже сейчас. Уведомления на закрытое приложение начнут приходить в версии mooni из Google Play и App Store — их мы готовим. Пока имя дня и вечернее напоминание ждут вас на главном экране.',
 tracker:'Трекер',trkTitle:'Трекер на сегодня',trkSub:(d,n)=>'Отмечено '+d+' из '+n,trkPast:'Трекер',prayers:'Намазы',extra:'Дополнительные намазы',azkarG:'Азкары',pr_fajr:'Фаджр',pr_dhuhr:'Зухр',pr_asr:'Аср',pr_maghrib:'Магриб',pr_isha:'Иша',pr_tahajjud:'Тахаджуд',pr_duha:'Духа',tahajjud_s:'Ночной намаз',duha_s:'Утренний добровольный намаз',namaz:'Намаз',after:'Азкары и тасбих',afterShort:'Азкары',az_m:'Утренние азкары',az_e:'Вечерние азкары',auto:'Отмечается само, когда раздел прочитан',today2:'Сегодня',streak:'дней подряд',week7:'за 7 дней',best:'лучшая серия',done2:'Выполнено',days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],
 sound:'Звук',sleep:'Таймер сна',off:'Выкл',min:m=>m+' мин',left:m=>'Выключится через '+m+' мин',playing:'Звучит: ',snd_rain:'Дождь',snd_rain_s:'Тихий дождь за окном',snd_birds:'Птицы',snd_birds_s:'Утренний сад',snd_fire:'Камин',snd_fire_s:'Треск дров и тепло',playOn:'Включить',playOff:'Выключить',nSnd:'звука звучит',
@@ -477,7 +478,7 @@ learned:k=>'Выучено '+k+' из 99',todayN:n=>'Сегодня '+n,of:(d,n)
 en:{tag:'daily remembrance',ayah:'Those who believe and whose hearts find peace in the remembrance of Allah. Surely, in the remembrance of Allah hearts find peace.',ayahsrc:'Ar-Ra\'d (The Thunder), verse 28',next:'Continue',tl:'Transliteration',mean:'Meaning',allz:'All dhikr',laps:'Rounds',today:'Today',reset:'Reset',notl:'Not learned',search:'Search names',
 nmintro:'The Prophet ﷺ said: “Allah has ninety-nine names… whoever memorises them will enter Paradise” <b>(al-Bukhari, Muslim)</b>. Tap a name to mark it as learned.',
 cr_h:'Made with love',cr_p:'<b>mooni</b> is a project by <b>Elana Yerlanova</b>, created to seek the pleasure of Allah and for the benefit of every Muslim, so that His remembrance is always close: in your phone, in your pocket and in your heart.',cr_d:'Our Lord, accept this from us',
-nameDay:'Name of the day',eveRem:'For the evening',nameOf:n=>'Name '+n+' of 99',remTitle:'Reminders',rem_mz:'Morning adhkar',rem_name:'Name of Allah of the day',rem_ez:'Evening adhkar',rem_eve:'Evening reminder',rem_trk:'Prayer tracker',rem_mz_s:'Remind me to read the morning adhkar',rem_name_s:'One name with its meaning every morning',rem_ez_s:'Remind me to read the evening adhkar',rem_eve_s:'A hadith or verse for the evening',rem_trk_s:'Mark the day’s prayers',
+nameDay:'Name of Allah for today',eveRem:'Reminder for the evening',nameOf:n=>'Name '+n+' of 99',remTitle:'Reminders',rem_mz:'Morning adhkar',rem_name:'Name of Allah of the day',rem_ez:'Evening adhkar',rem_eve:'Evening reminder',rem_trk:'Prayer tracker',rem_mz_s:'Remind me to read the morning adhkar',rem_name_s:'One name with its meaning every morning',rem_ez_s:'Remind me to read the evening adhkar',rem_eve_s:'A hadith or verse for the evening',rem_trk_s:'Mark the day’s prayers',
 rnote:'<b>How reminders will arrive.</b> Your choices and times are saved now. Notifications on a closed app will start arriving in the Google Play and App Store versions of mooni, which we are preparing. Until then, the name of the day and the evening reminder are waiting on the home screen.',
 tracker:'Tracker',trkTitle:"Today's tracker",trkSub:(d,n)=>d+' of '+n+' done',trkPast:'Tracker',prayers:'Prayers',extra:'Extra prayers',azkarG:'Adhkar',pr_fajr:'Fajr',pr_dhuhr:'Dhuhr',pr_asr:'Asr',pr_maghrib:'Maghrib',pr_isha:'Isha',pr_tahajjud:'Tahajjud',pr_duha:'Duha',tahajjud_s:'Night prayer',duha_s:'Forenoon voluntary prayer',namaz:'Prayer',after:'Adhkar & tasbih',afterShort:'Adhkar',az_m:'Morning adhkar',az_e:'Evening adhkar',auto:'Marked automatically when the section is read',today2:'Today',streak:'day streak',week7:'last 7 days',best:'best streak',done2:'Done',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
 sound:'Sound',sleep:'Sleep timer',off:'Off',min:m=>m+' min',left:m=>'Stops in '+m+' min',playing:'Playing: ',snd_rain:'Rain',snd_rain_s:'Soft rain outside',snd_birds:'Birds',snd_birds_s:'Morning garden',snd_fire:'Fireplace',snd_fire_s:'Crackling logs and warmth',playOn:'Play',playOff:'Stop',nSnd:'playing',
@@ -636,14 +637,13 @@ function drawTrkTile(){const [a,n]=dayScore(today());$('trkTile').innerHTML=`<sp
 let dailyMode=null;
 const srcL=s=>LANG()==='en'?srcEn(s.replace('Коран','Коран')):s;
 function drawDaily(){
-  const h=new Date().getHours(),mode=dailyMode||(h>=4&&h<16?'name':'eve'),en=LANG()==='en',di=dayIndex();
+  const h=new Date().getHours(),mode=h>=4&&h<16?'name':'eve',en=LANG()==='en',di=dayIndex();
   let body='';
   if(mode==='name'){const i=di%99,n=NAMES[i],ne=NAMES_EN[i],d=NAME_DESC[i];
     body=`<div class="dn"><b>${esc(en?ne[0]:n[1])}</b><span class="a4" lang="ar">${esc(n[0])}</span></div><div class="dm">${esc(en?ne[1]:n[2])}</div><p>${esc(en?d[1]:d[0])}</p><span class="ds">${T('nameOf')(i+1)}</span>`}
   else{const e=EVE[di%EVE.length];body=`<p>${esc(en?e[1]:e[0])}</p><span class="ds">${esc(en?srcEn(e[2]):e[2])}</span>`}
-  $('daily').innerHTML=`<div class="sw"><button data-dm="name" aria-pressed="${mode==='name'}">${T('nameDay')}</button><button data-dm="eve" aria-pressed="${mode==='eve'}">${T('eveRem')}</button></div>${body}`;
+  $('daily').innerHTML=`<div class="dl">${T(mode==='name'?'nameDay':'eveRem')}</div>${body}`;
 }
-$('daily').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;dailyMode=b.dataset.dm;drawDaily()});
 const REM=[['mz','07:00'],['name','08:00'],['ez','17:00'],['eve','21:00'],['trk','22:00']];
 if(!cfg.rem)cfg.rem={};REM.forEach(([k,t])=>{if(!cfg.rem[k])cfg.rem[k]={on:true,t}});
 function drawRemind(){
