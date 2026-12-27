@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mooni</title>
 <meta name="claude:search" content="mooni — приложение с азкарами, 99 именами Аллаха и звуками природы (дождь, птицы, камин): открывается экраном с названием и аятом о поминании Аллаха, затем главный экран выбора раздела; утренние и вечерние поминания, азкары после намаза и электронный тасбих. У каждого зикра арабский текст, смысловой пересказ на русском, источник и счётчик повторений, который отмечается касанием. Матовые стеклянные карточки на мягком голубом небе, плавающее нижнее меню, палитра голубики, молока и пудрово-голубого.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="mooni">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon.png">
-<meta name="description" content="mooni — утренние и вечерние азкары, дуа из Корана, 99 имён Аллаха, тасбих и звуки природы.">
+<meta name="description" content="mooni — утренние и вечерние азкары, дуа из Корана, 99 имён Аллаха, тасбих, трекер намазов и звуки природы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
 :root[data-theme=dark]{--ink:#F3F1EA;--soft:#B9C2E6;--glass:rgba(24,31,68,.55);--glass2:rgba(255,255,255,.08);--edge:rgba(255,255,255,.14);--done:rgba(59,72,136,.55);--bg:#161C40}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Gilroy,Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:2px solid var(--bb);outline-offset:3px}
@@ -51,7 +51,7 @@ body[data-sky=evening] .sky{background:linear-gradient(180deg,#232C62 0%,#3B4888
 body[data-sky=home] .sky{background:linear-gradient(180deg,#AEBCE6 0%,#CCD6F1 35%,#EEEDF0 70%,#F8F5ED 100%)}
 body[data-sky=sounds] .sky{background:linear-gradient(180deg,#2A3466 0%,#3B4888 45%,#8796CF 80%,#CCD6F1 100%)}
 body[data-sky=sounds] .topbar{color:#F8F5ED}
-body[data-sky=names] .sky,body[data-sky=important] .sky,body[data-sky=quran] .sky,body[data-sky=prayer] .sky{background:linear-gradient(180deg,#CCD6F1 0%,#DDE3F4 45%,#F8F5ED 100%)}
+body[data-sky=tracker] .sky,body[data-sky=names] .sky,body[data-sky=important] .sky,body[data-sky=quran] .sky,body[data-sky=prayer] .sky{background:linear-gradient(180deg,#CCD6F1 0%,#DDE3F4 45%,#F8F5ED 100%)}
 body[data-sky=tasbih] .sky{background:linear-gradient(180deg,#9AA9DD 0%,#CCD6F1 50%,#F8F5ED 100%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) body .sky{background:linear-gradient(180deg,#121838 0%,#1E2756 50%,#3B4888 100%)}}
 :root[data-theme=dark] body .sky{background:linear-gradient(180deg,#121838 0%,#1E2756 50%,#3B4888 100%)}
@@ -132,7 +132,7 @@ body[data-sky=evening] .topbar{color:#F8F5ED}
 </style>
 <header class="topbar">
   <div class="l"><button class="back" id="back" aria-label="На главный экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/></svg>mooni</div></div>
+  <div class="logo">mooni</div></div>
   <div class="tr-r"><button class="chip lang" id="lang" aria-label="Switch language">EN</button><span class="chip" id="date"></span></div>
 </header>
 
@@ -200,8 +200,51 @@ body.notl .tl{display:none}
 .tile .pb i{display:block;height:100%;background:var(--bb);border-radius:3px}
 .tile.ok .ic{background:var(--bb);color:var(--mk);border-color:var(--bb)}
 </style>
+<style>
+.trk-tile{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 18px 18px 20px;margin-bottom:12px;border-radius:28px}
+.trk-tile .ring{position:relative;width:58px;height:58px;flex:none}
+.trk-tile .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.trk-tile .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.trk-tile .tx{flex:1;display:grid;gap:2px}
+.trk-tile strong{font:500 21px/1.15 "Playfair Display",Georgia,serif}
+.trk-tile small{font-size:13px;color:var(--soft)}
+.trk-tile .go2{width:40px;height:40px;border-radius:50%;background:var(--bb);color:var(--mk);display:grid;place-items:center;flex:none}
+.trk-tile .go2 svg{width:18px;height:18px}
+.rg2{fill:none;stroke:rgba(59,72,136,.15);stroke-width:4}
+.rv2{fill:none;stroke:var(--bb);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.tk{display:none}
+.tk.on{display:block}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px;margin-bottom:12px;border-radius:24px}
+.week button{display:grid;justify-items:center;gap:4px;padding:8px 0 10px;border-radius:16px;font-size:12px;color:var(--soft)}
+.week button b{font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.week button i{display:block;width:26px;height:4px;border-radius:2px;background:var(--glass2);overflow:hidden}
+.week button i span{display:block;height:100%;background:var(--bb)}
+.week button[aria-pressed=true]{background:var(--bb);color:var(--mk)}
+.week button[aria-pressed=true] b{color:var(--mk)}
+.week button[aria-pressed=true] i{background:rgba(248,245,237,.25)}
+.week button[aria-pressed=true] i span{background:var(--mk)}
+.tgroup{padding:8px 16px 10px;margin-bottom:12px;border-radius:26px}
+.tgroup h3{margin:10px 4px 6px;font:500 18px/1.2 "Playfair Display",Georgia,serif}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid var(--edge)}
+.prow:first-of-type{border-top:0}
+.prow .nm2{display:grid;gap:1px}
+.prow .nm2 b{font-size:16px;font-weight:600}
+.prow .nm2 small{font-size:12px;color:var(--soft)}
+.chk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 8px;border-radius:20px;background:var(--glass2);border:1px solid var(--edge);font-size:13px;font-weight:500;white-space:nowrap;color:var(--soft)}
+.chk .bx{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--soft);display:grid;place-items:center;flex:none}
+.chk .bx svg{width:13px;height:13px;opacity:0}
+.chk[aria-pressed=true]{background:var(--bb);border-color:var(--bb);color:var(--mk)}
+.chk[aria-pressed=true] .bx{border-color:var(--mk);background:var(--mk);color:var(--bb)}
+.chk[aria-pressed=true] .bx svg{opacity:1}
+.tstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tstats div{padding:14px 12px;border-radius:22px;text-align:center}
+.tstats b{display:block;font:500 26px/1.1 "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums}
+.tstats span{font-size:12px;color:var(--soft)}
+@media (max-width:370px){.chk{padding:0 10px 0 6px;font-size:12px}.chk .lbl2{display:none}}
+</style>
 <section class="home" id="home">
   <button class="now" id="now"></button>
+  <button class="glass trk-tile" id="trkTile" data-t="tracker"></button>
   <div class="grid" id="tiles"></div>
 </section>
 
@@ -293,6 +336,12 @@ body.notl .tl{display:none}
 .now-play button{width:32px;height:32px;border-radius:50%;background:rgba(248,245,237,.18);color:var(--mk);display:grid;place-items:center;flex:none}
 .now-play button svg{width:14px;height:14px}
 </style>
+<section class="tk" id="tracker">
+  <div class="glass week" id="tweek"></div>
+  <div class="tstats" id="tstats"></div>
+  <div id="tgroups"></div>
+</section>
+
 <section class="sd" id="sounds">
   <div id="slist"></div>
   <div class="glass timer"><h3 data-i="sleep">Таймер сна</h3><div class="row" id="stimer"></div><p id="sleft"></p></div>
@@ -384,17 +433,19 @@ const LANG=()=>cfg.lang==='en'?'en':'ru';
 const I18N={ru:{tag:'азкары на каждый день',ayah:'Они уверовали, и их сердца утешаются поминанием Аллаха. Разве не поминанием Аллаха утешаются сердца?',ayahsrc:'Ар-Раад (Гром), 28-й аят',next:'Далее',tl:'Транскрипция',mean:'Смысл',allz:'Все зикры',laps:'Кругов',today:'Сегодня',reset:'Сбросить',notl:'Не выучены',search:'Поиск имени',
 nmintro:'Пророк ﷺ сказал: «Поистине, у Аллаха девяносто девять имён… кто запомнит их, войдёт в Рай» <b>(аль-Бухари, Муслим)</b>. Нажмите на имя, чтобы отметить его выученным.',
 cr_h:'Создано с любовью',cr_p:'<b>mooni</b> — проект <b>Эланы Ерлановой</b>. Он создан ради довольства Аллаха и для блага всех мусульман, чтобы поминание Его всегда было рядом: в телефоне, в кармане и в сердце.',cr_d:'Господь наш, прими от нас',
+tracker:'Трекер',trkTitle:'Трекер на сегодня',trkSub:(d,n)=>'Отмечено '+d+' из '+n,trkPast:'Трекер',prayers:'Намазы',extra:'Дополнительные намазы',azkarG:'Азкары',pr_fajr:'Фаджр',pr_dhuhr:'Зухр',pr_asr:'Аср',pr_maghrib:'Магриб',pr_isha:'Иша',pr_tahajjud:'Тахаджуд',pr_duha:'Духа',tahajjud_s:'Ночной намаз',duha_s:'Утренний добровольный намаз',namaz:'Намаз',after:'Азкары и тасбих',afterShort:'Азкары',az_m:'Утренние азкары',az_e:'Вечерние азкары',auto:'Отмечается само, когда раздел прочитан',today2:'Сегодня',streak:'дней подряд',week7:'за 7 дней',best:'лучшая серия',done2:'Выполнено',days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],
 sound:'Звук',sleep:'Таймер сна',off:'Выкл',min:m=>m+' мин',left:m=>'Выключится через '+m+' мин',playing:'Звучит: ',snd_rain:'Дождь',snd_rain_s:'Тихий дождь за окном',snd_birds:'Птицы',snd_birds_s:'Утренний сад',snd_fire:'Камин',snd_fire_s:'Треск дров и тепло',playOn:'Включить',playOff:'Выключить',nSnd:'звука звучит',
 n_home:'Главная',n_m:'Утро',n_e:'Вечер',n_p:'Намаз',n_t:'Тасбих',salam:'Ассаляму алейкум',gm:'Доброе утро',ga:'Добрый день',ge:'Добрый вечер',done_today:'Сегодня уже прочитано',time_now:'Сейчас время',rec_m:'утренних азкаров',rec_e:'вечерних азкаров',open:'Открыть',cont:'Продолжить',start:'Начать',
 learned:k=>'Выучено '+k+' из 99',todayN:n=>'Сегодня '+n,of:(d,n)=>d+' из '+n,of3:'из 3 разделов',ofItems:(n,q)=>'из '+n+' '+(q?'дуа':plural(n,'зикра','зикров','зикров')),todayL:'сегодня',accept:'Да примет Аллах',again:'Начать раздел заново',times:x=>x+' '+plural(x,'раз','раза','раз'),nogoal:'Без цели',ofG:g=>'из '+g,nogoalL:'без цели',nothing:'Ничего не нашлось',of99:'из 99 выучено',undo:'Отменить одно повторение',tapL:'Отметить повторение',locale:'ru-RU'},
 en:{tag:'daily remembrance',ayah:'Those who believe and whose hearts find peace in the remembrance of Allah. Surely, in the remembrance of Allah hearts find peace.',ayahsrc:'Ar-Ra\'d (The Thunder), verse 28',next:'Continue',tl:'Transliteration',mean:'Meaning',allz:'All dhikr',laps:'Rounds',today:'Today',reset:'Reset',notl:'Not learned',search:'Search names',
 nmintro:'The Prophet ﷺ said: “Allah has ninety-nine names… whoever memorises them will enter Paradise” <b>(al-Bukhari, Muslim)</b>. Tap a name to mark it as learned.',
 cr_h:'Made with love',cr_p:'<b>mooni</b> is a project by <b>Elana Yerlanova</b>, created to seek the pleasure of Allah and for the benefit of every Muslim, so that His remembrance is always close: in your phone, in your pocket and in your heart.',cr_d:'Our Lord, accept this from us',
+tracker:'Tracker',trkTitle:"Today's tracker",trkSub:(d,n)=>d+' of '+n+' done',trkPast:'Tracker',prayers:'Prayers',extra:'Extra prayers',azkarG:'Adhkar',pr_fajr:'Fajr',pr_dhuhr:'Dhuhr',pr_asr:'Asr',pr_maghrib:'Maghrib',pr_isha:'Isha',pr_tahajjud:'Tahajjud',pr_duha:'Duha',tahajjud_s:'Night prayer',duha_s:'Forenoon voluntary prayer',namaz:'Prayer',after:'Adhkar & tasbih',afterShort:'Adhkar',az_m:'Morning adhkar',az_e:'Evening adhkar',auto:'Marked automatically when the section is read',today2:'Today',streak:'day streak',week7:'last 7 days',best:'best streak',done2:'Done',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
 sound:'Sound',sleep:'Sleep timer',off:'Off',min:m=>m+' min',left:m=>'Stops in '+m+' min',playing:'Playing: ',snd_rain:'Rain',snd_rain_s:'Soft rain outside',snd_birds:'Birds',snd_birds_s:'Morning garden',snd_fire:'Fireplace',snd_fire_s:'Crackling logs and warmth',playOn:'Play',playOff:'Stop',nSnd:'playing',
 n_home:'Home',n_m:'Morning',n_e:'Evening',n_p:'Prayer',n_t:'Tasbih',salam:'Assalamu alaykum',gm:'Good morning',ga:'Good afternoon',ge:'Good evening',done_today:'Already read today',time_now:'It is time for',rec_m:'morning adhkar',rec_e:'evening adhkar',open:'Open',cont:'Continue',start:'Start',
 learned:k=>k+' of 99 learned',todayN:n=>'Today '+n,of:(d,n)=>d+' of '+n,of3:'of 3 sections',ofItems:(n,q)=>'of '+n+(q?' duas':' adhkar'),todayL:'today',accept:'May Allah accept it',again:'Restart this section',times:x=>x+' times',nogoal:'No goal',ofG:g=>'of '+g,nogoalL:'no goal',nothing:'Nothing found',of99:'of 99 learned',undo:'Undo one repetition',tapL:'Count one repetition',locale:'en-GB'}};
 const T=k=>I18N[LANG()][k];
-const META_EN={home:{t:'Assalamu alaykum',orb:'sun',w:''},important:{t:'Essential adhkar',orb:'sun',w:'Clothing, home, ablution, mosque, adhan'},names:{t:'99 Names of Allah',orb:'sun',w:'Al-Asma al-Husna'},sounds:{t:'Nature sounds',orb:'moon',w:'For calm dhikr and sleep'},quran:{t:'Duas from the Quran',orb:'moon',w:'Prayers of the prophets and the righteous'},morning:{t:'Morning adhkar',orb:'sun',w:'Begin your day with remembrance'},evening:{t:'Evening adhkar',orb:'moon',w:'A peaceful evening to you'},prayer:{t:'After prayer',orb:'sun',w:'Adhkar after every prayer'},tasbih:{t:'Tasbih',orb:'beads',w:'Free dhikr counter'}};
+const META_EN={home:{t:'Assalamu alaykum',orb:'sun',w:''},important:{t:'Essential adhkar',orb:'sun',w:'Clothing, home, ablution, mosque, adhan'},names:{t:'99 Names of Allah',orb:'sun',w:'Al-Asma al-Husna'},sounds:{t:'Nature sounds',orb:'moon',w:'For calm dhikr and sleep'},tracker:{t:'Tracker',orb:'sun',w:'Prayers, adhkar and tasbih'},quran:{t:'Duas from the Quran',orb:'moon',w:'Prayers of the prophets and the righteous'},morning:{t:'Morning adhkar',orb:'sun',w:'Begin your day with remembrance'},evening:{t:'Evening adhkar',orb:'moon',w:'A peaceful evening to you'},prayer:{t:'After prayer',orb:'sun',w:'Adhkar after every prayer'},tasbih:{t:'Tasbih',orb:'beads',w:'Free dhikr counter'}};
 const SUB_EN={morning:'After the dawn prayer',evening:'Before sunset and in the evening',prayer:'After every prayer',important:'For every occasion',names:'Learn and repeat',sounds:'Rain, birds, fireplace',quran:'28 prayers from the Quran',tasbih:'Free counter'};
 const MT=()=>LANG()==='en'?META_EN:META,SB=()=>LANG()==='en'?SUB_EN:SUB;
 function applyLang(){
@@ -406,7 +457,7 @@ function applyLang(){
   $('date').textContent=new Date().toLocaleDateString(T('locale'),{weekday:'short',day:'numeric',month:'long'});
 }
 const ICON={};document.querySelectorAll('#tabs button').forEach(b=>ICON[b.dataset.t]=b.querySelector('svg').outerHTML);
-const META={home:{t:'Ассаляму алейкум',orb:'sun',w:''},important:{t:'Важные азкары',orb:'sun',w:'Одежда, дом, омовение, мечеть, азан'},names:{t:'99 имён Аллаха',orb:'sun',w:'Аль-Асма аль-Хусна'},sounds:{t:'Звуки природы',orb:'moon',w:'Для спокойного зикра и сна'},quran:{t:'Дуа из Корана',orb:'moon',w:'Мольбы пророков и праведников из Корана'},morning:{t:'Утренние азкары',orb:'sun',w:'Начните день с поминания'},evening:{t:'Вечерние азкары',orb:'moon',w:'Спокойного вечера'},prayer:{t:'После намаза',orb:'sun',w:'Азкары после каждой молитвы'},tasbih:{t:'Тасбих',orb:'beads',w:'Свободный счёт зикра'}};
+const META={home:{t:'Ассаляму алейкум',orb:'sun',w:''},important:{t:'Важные азкары',orb:'sun',w:'Одежда, дом, омовение, мечеть, азан'},names:{t:'99 имён Аллаха',orb:'sun',w:'Аль-Асма аль-Хусна'},sounds:{t:'Звуки природы',orb:'moon',w:'Для спокойного зикра и сна'},tracker:{t:'Трекер',orb:'sun',w:'Намазы, азкары и тасбих'},quran:{t:'Дуа из Корана',orb:'moon',w:'Мольбы пророков и праведников из Корана'},morning:{t:'Утренние азкары',orb:'sun',w:'Начните день с поминания'},evening:{t:'Вечерние азкары',orb:'moon',w:'Спокойного вечера'},prayer:{t:'После намаза',orb:'sun',w:'Азкары после каждой молитвы'},tasbih:{t:'Тасбих',orb:'beads',w:'Свободный счёт зикра'}};
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let tab='home';
@@ -417,6 +468,7 @@ ICON.sounds='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 ICON.quran='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>';
 const secDone=t=>S[t].items.filter(it=>(st.c[t+':'+it.id]||0)>=it.n).length;
 function drawHome(){
+  drawTrkTile();
   const hr=new Date().getHours(),rec=hr>=4&&hr<14?'morning':'evening';
   const n=S[rec].items.length,d=secDone(rec);
   $('now').dataset.t=rec;
@@ -504,6 +556,43 @@ $('bead').addEventListener('click',()=>{const t=st.tb;t.n++;t.tot++;t.per[t.p]=(
 $('bundo').addEventListener('click',()=>{const t=st.tb;if(t.n>0){t.n--;t.tot=Math.max(0,t.tot-1);t.per[t.p]=Math.max(0,(t.per[t.p]||0)-1);put();drawT()}});
 $('breset').addEventListener('click',()=>{st.tb.n=0;put();drawT()});
 
+/* tracker */
+const PR=['fajr','dhuhr','asr','maghrib','isha'],EXTRA=['tahajjud','duha'];
+let TRK=load('azkar:track',{});
+let tDay=today();
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const azDone=(sec,day)=>day===today()&&S[sec].items.every(it=>(st.c[sec+':'+it.id]||0)>=it.n);
+function dayRec(day){return TRK[day]||{}}
+function dayItems(day){const r=dayRec(day);const it=[];PR.forEach(p=>{it.push(!!r[p]);it.push(!!r[p+'_a'])});EXTRA.forEach(p=>it.push(!!r[p]));it.push(!!r.az_m||azDone('morning',day));it.push(!!r.az_e||azDone('evening',day));return it}
+const dayScore=day=>{const a=dayItems(day);return [a.filter(Boolean).length,a.length]};
+const fullPrayers=day=>{const r=dayRec(day);return PR.every(p=>r[p])};
+function streaks(){let cur=0,best=0,run=0;const d=new Date();
+  for(let i=0;i<400;i++){const k=dkey(d);const ok=fullPrayers(k);if(i===0&&!ok){d.setDate(d.getDate()-1);continue}if(ok){cur++;d.setDate(d.getDate()-1)}else break}
+  Object.keys(TRK).sort().forEach((k,i,arr)=>{if(fullPrayers(k)){const prev=new Date(k+'T12:00');prev.setDate(prev.getDate()-1);run=(i>0&&arr[i-1]===dkey(prev)&&fullPrayers(arr[i-1]))?run+1:1;best=Math.max(best,run)}else run=0});
+  return [cur,Math.max(best,cur)]}
+const CHK='<span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const chk=(f,on,label,cls)=>`<button class="chk" data-f="${f}" aria-pressed="${on}">${CHK}<span class="${cls||''}">${esc(label)}</span></button>`;
+function drawTracker(){
+  const r=dayRec(tDay),days=T('days');
+  let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);const [a,n]=dayScore(k);w+=`<button data-d="${k}" aria-pressed="${k===tDay}">${days[d.getDay()]}<b>${d.getDate()}</b><i><span style="width:${a/n*100}%"></span></i></button>`}
+  $('tweek').innerHTML=w;
+  const [cur,best]=streaks();let wk=0,wn=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const [a,n]=dayScore(dkey(d));wk+=a;wn+=n}
+  $('tstats').innerHTML=`<div class="glass"><b>${cur}</b><span>${T('streak')}</span></div><div class="glass"><b>${Math.round(wk/wn*100)}%</b><span>${T('week7')}</span></div><div class="glass"><b>${best}</b><span>${T('best')}</span></div>`;
+  const pr=PR.map(p=>`<div class="prow"><span class="nm2"><b>${T('pr_'+p)}</b></span>${chk(p,!!r[p],T('namaz'))}${chk(p+'_a',!!r[p+'_a'],T('after'),'lbl2')}</div>`).join('');
+  const ex=EXTRA.map(p=>`<div class="prow"><span class="nm2"><b>${T('pr_'+p)}</b><small>${T(p+'_s')}</small></span><span></span>${chk(p,!!r[p],T('done2'))}</div>`).join('');
+  const az=['az_m','az_e'].map(f=>{const sec=f==='az_m'?'morning':'evening';const a=azDone(sec,tDay);return `<div class="prow"><span class="nm2"><b>${T(f)}</b>${a?`<small>${T('auto')}</small>`:''}</span><span></span>${chk(f,!!r[f]||a,T('done2'))}</div>`}).join('');
+  $('tgroups').innerHTML=`<div class="glass tgroup"><h3>${T('prayers')}</h3>${pr}</div><div class="glass tgroup"><h3>${T('extra')}</h3>${ex}</div><div class="glass tgroup"><h3>${T('azkarG')}</h3>${az}</div>`;
+  const [a,n]=dayScore(tDay);$('hnum').textContent=a;$('hof').textContent=T('of')('',n).trim();$('fill').style.width=(a/n*100)+'%';
+  $('htitle').textContent=tDay===today()?MT().tracker.t:MT().tracker.t;
+  const dd=new Date(tDay+'T12:00');$('when').textContent=tDay===today()?T('today2'):dd.toLocaleDateString(T('locale'),{weekday:'long',day:'numeric',month:'long'});
+}
+$('tweek').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;tDay=b.dataset.d;drawTracker()});
+$('tgroups').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;const r=TRK[tDay]||(TRK[tDay]={});
+  if((f==='az_m'||f==='az_e')&&azDone(f==='az_m'?'morning':'evening',tDay))return;
+  r[f]=!r[f];if(!r[f])delete r[f];if(!Object.keys(r).length)delete TRK[tDay];save('azkar:track',TRK);
+  if(r[f]){try{navigator.vibrate&&navigator.vibrate(12)}catch(err){}if(sndOn&&sndOn())SND.tick()}drawTracker()});
+function drawTrkTile(){const [a,n]=dayScore(today());$('trkTile').innerHTML=`<span class="ring"><svg viewBox="0 0 60 60"><circle class="rg2" cx="30" cy="30" r="26"/><circle class="rv2" cx="30" cy="30" r="26" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-a/n*100}"/></svg><b>${a}</b></span><span class="tx"><strong>${T('trkTitle')}</strong><small>${T('trkSub')(a,n)}</small></span><span class="go2">${ARROW}</span>`}
+
 /* sounds */
 const SCENES={rain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 14Z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg>',
 birds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2.5 0 4-1 5.5-3.5C11 8 13 6.5 16 6.5c1.8 0 3 1 3.5 2.5L21 10l-1.6.6c-.3 3.6-3.2 6.4-7 6.4H8"/><path d="M10 17l-1.5 3M13 17l1 3"/><circle cx="16.5" cy="9" r=".6" fill="currentColor"/></svg>',
@@ -547,17 +636,17 @@ nf.addEventListener('click',()=>{nf.setAttribute('aria-pressed',nf.getAttribute(
 /* tabs & settings */
 const tabs=$('tabs');
 function go(t,opening){
-  tab=S[t]||t==='tasbih'||t==='home'||t==='names'||t==='sounds'?t:'home';
-  const m=MT()[tab],isT=tab==='tasbih',isH=tab==='home',isN=tab==='names',isS=tab==='sounds';
+  tab=S[t]||t==='tasbih'||t==='home'||t==='names'||t==='sounds'||t==='tracker'?t:'home';
+  const m=MT()[tab],isT=tab==='tasbih',isH=tab==='home',isN=tab==='names',isS=tab==='sounds',isK=tab==='tracker';
   document.body.dataset.sky=tab;
   $('htitle').textContent=m.t;$('when').textContent=m.w;$('orb').className='orb '+m.orb;
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
   if(isH){const hr=new Date().getHours();$('htitle').textContent=T('salam');$('when').textContent=T(hr>=4&&hr<12?'gm':hr<18&&hr>=12?'ga':'ge');}
-  list.style.display=isT||isH||isN||isS?'none':'';$('sounds').classList.toggle('on',isS);tbs.classList.toggle('on',isT);$('home').classList.toggle('on',isH);$('names').classList.toggle('on',isN);
-  $('hbar').style.display=isT||isH||isS?'none':'';$('opts').style.display=isT||isH||isN||isS?'none':'';
+  list.style.display=isT||isH||isN||isS||isK?'none':'';$('sounds').classList.toggle('on',isS);$('tracker').classList.toggle('on',isK);tbs.classList.toggle('on',isT);$('home').classList.toggle('on',isH);$('names').classList.toggle('on',isN);
+  $('hbar').style.display=isT||isH||isS?'none':'';$('opts').style.display=isT||isH||isN||isS||isK?'none':'';
   if(isT&&!opening)tOpen=false;
   $('hero').style.display='';
-  if(isH)drawHome();else if(isT)drawT();else if(isN)drawNames();else if(isS)drawSounds();else render();
+  if(isH)drawHome();else if(isT)drawT();else if(isN)drawNames();else if(isS)drawSounds();else if(isK){tDay=today();drawTracker()}else render();
   drawNow();
   if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
 }
@@ -580,9 +669,10 @@ $('lang').addEventListener('click',toggleLang);$('lang2').addEventListener('clic
 const hs=location.hash.slice(1);
 if(hs)document.body.classList.remove('in');
 $('next').addEventListener('click',()=>{document.body.classList.remove('in');window.scrollTo({top:0})});
-go(hs&&(S[hs]||hs==='tasbih'||hs==='names'||hs==='sounds')?hs:'home');
+go(hs&&(S[hs]||hs==='tasbih'||hs==='names'||hs==='sounds'||hs==='tracker')?hs:'home');
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});</script>
 </body>
 </html>
